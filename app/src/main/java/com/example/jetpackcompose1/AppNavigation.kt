@@ -13,19 +13,22 @@ import com.example.jetpackcompose1.screen.LoginScreen
 fun AppNavigation(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
 
-    NavHost(navController = navController, startDestination = "auth") {
+    NavHost(
+        navController = navController,
+        startDestination = "auth"
+    ) {
 
         composable("auth") {
             AuthScreen(modifier, navController)
         }
 
         composable("login") {
-            LoginScreen(modifier)
+            // ✅ Pass navController here
+            LoginScreen(modifier = modifier, navController = navController)
         }
 
         composable("signup") {
-            SignupScreen(modifier)
+            SignupScreen(modifier, navController)
         }
-
     }
 }
