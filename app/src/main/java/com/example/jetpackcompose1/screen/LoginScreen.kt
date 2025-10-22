@@ -24,14 +24,14 @@ import com.example.jetpackcompose1.R
 @Composable
 fun LoginScreen(
     modifier: Modifier = Modifier,
-    navController: NavHostController // 👈 add this so we can navigate back
+    navController: NavHostController
 ) {
-    val mainFont = FontFamily.SansSerif // You can replace with your custom font if added
+    val mainFont = FontFamily.SansSerif
 
     Surface(
         modifier = modifier
             .fillMaxSize()
-            .background(Color(0xFFFAFAFF)) // soft pastel lilac
+            .background(Color(0xFFFAFAFF))
     ) {
         Column(
             modifier = Modifier
@@ -41,7 +41,6 @@ fun LoginScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
 
-            // 🧸 Cute circular logo
             Image(
                 painter = painterResource(id = R.drawable.plushie),
                 contentDescription = "App Logo",
@@ -54,7 +53,6 @@ fun LoginScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // 🌸 Title
             Text(
                 text = "Welcome Back!",
                 style = TextStyle(
@@ -82,7 +80,7 @@ fun LoginScreen(
             Spacer(modifier = Modifier.height(36.dp))
 
             Button(
-                onClick = { /* TODO: Navigate to profile */ },
+                onClick = { navController.navigate("profile") }, // now navigates
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(54.dp),
@@ -101,7 +99,7 @@ fun LoginScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             OutlinedButton(
-                onClick = { /* TODO: Navigate to settings */ },
+                onClick = { navController.navigate("settings") }, // now navigates
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(54.dp),
@@ -109,7 +107,7 @@ fun LoginScreen(
                 colors = ButtonDefaults.outlinedButtonColors(
                     contentColor = Color(0xFF9B8BFF)
                 ),
-                border = ButtonDefaults.outlinedButtonBorder
+                border = ButtonDefaults.outlinedButtonBorder(enabled = true)
             ) {
                 Text(
                     text = "Settings",
@@ -121,9 +119,8 @@ fun LoginScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // ⬅️ Back button (matches the style)
             TextButton(
-                onClick = { navController.popBackStack() }, // 👈 navigate back to previous screen
+                onClick = { navController.popBackStack() }, // back button
             ) {
                 Text(
                     text = "← Back to Home",

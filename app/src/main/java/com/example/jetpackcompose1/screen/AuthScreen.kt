@@ -23,11 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.jetpackcompose1.R
-import androidx.compose.animation.core.*
-import androidx.compose.foundation.Image
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.res.painterResource
-
 
 @Composable
 fun AuthScreen(
